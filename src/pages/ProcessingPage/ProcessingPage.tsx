@@ -24,6 +24,16 @@ export default function ProcessingPage() {
     setWords(mixWords);
   }
 
+  function saveWords() {
+    localStorage.setItem("words", JSON.stringify(words));
+  }
+
+  function loadWords() {
+    const savedWords = localStorage.getItem("words");
+    if (!savedWords) return;
+    setWords(JSON.parse(savedWords));
+  }
+
   return (
     <div>
       <textarea
@@ -33,13 +43,23 @@ export default function ProcessingPage() {
       ></textarea>
       <button onClick={deleteRepeats}>Delete repeats</button>
       <button onClick={mixWords}>Mix words</button>
+      <button onClick={saveWords}>Save</button>
+      <button onClick={loadWords}>Load</button>
 
       {words && (
         <div className={style["words-wrapper"]}>
-          {words.map((elem, index) => (
-            <div className={style["word-box"]} key={elem + index}>
-              <div>{elem}</div>
-              <div>X</div>
+          <div>Total: {words.length}</div>
+          {words.map((word, index) => (
+            <div className={style["word-box"]} key={word + index}>
+              <div>{word}</div>
+              <div
+                className={style.delete}
+                onClick={() => {
+                  setWords((prev) => prev.filter((elem) => word !== elem));
+                }}
+              >
+                X
+              </div>
             </div>
           ))}
         </div>
