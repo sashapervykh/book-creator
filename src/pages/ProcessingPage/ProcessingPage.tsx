@@ -1,4 +1,5 @@
 import { useState } from "react";
+import style from "./style.module.css";
 
 export default function ProcessingPage() {
   const [words, setWords] = useState<string[]>([]);
@@ -27,12 +28,22 @@ export default function ProcessingPage() {
     <div>
       <textarea
         onChange={(event) => {
-          setWords(event.target.value.split("\n"));
+          setWords(event.target.value.split(", "));
         }}
       ></textarea>
       <button onClick={deleteRepeats}>Delete repeats</button>
       <button onClick={mixWords}>Mix words</button>
-      <pre>{words.join("\n")}</pre>
+
+      {words && (
+        <div className={style["words-wrapper"]}>
+          {words.map((elem, index) => (
+            <div className={style["word-box"]} key={elem + index}>
+              <div>{elem}</div>
+              <div>X</div>
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

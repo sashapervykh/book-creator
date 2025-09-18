@@ -1,0 +1,13 @@
+.words-wrapper {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 100px);
+}
+
+.word-box {
+  display: flex;
+  padding: 5px;
+  border: 2px solid black;
+  border-radius: 10px;
+  gap: 10px;
+  width: fit-content;
+}
