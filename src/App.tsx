@@ -1,6 +1,7 @@
 import { useState } from "react";
 
 import "./App.css";
+import { Link } from "react-router";
 
 function App() {
   const [words, setWords] = useState<string[]>([]);
@@ -27,14 +28,8 @@ function App() {
 
   return (
     <div>
-      <textarea
-        onChange={(event) => {
-          setWords(event.target.value.split("\n"));
-        }}
-      ></textarea>
-      <button onClick={deleteRepeats}>Delete repeats</button>
-      <button onClick={mixWords}>Mix words</button>
-      <pre>{words.join("\n")}</pre>
+      <h4>What do you want to do?</h4>
+      <Link to="/processing">Process Your Lists</Link>
     </div>
   );
 }
