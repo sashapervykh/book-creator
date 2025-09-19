@@ -5,15 +5,19 @@ import "./index.css";
 import App from "./App.tsx";
 import ProcessingPage from "./pages/ProcessingPage/ProcessingPage.tsx";
 import { PuzzlePage } from "./pages/PuzzlePage/PuzzlePage.tsx";
+import { Provider } from "react-redux";
+import { setupStore } from "./store/store.ts";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<App />}></Route>
-        <Route path="/processing" element={<ProcessingPage />}></Route>
-        <Route path="/creating" element={<PuzzlePage />}></Route>
-      </Routes>
-    </BrowserRouter>
+    <Provider store={setupStore()}>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<App />}></Route>
+          <Route path="/processing" element={<ProcessingPage />}></Route>
+          <Route path="/creating" element={<PuzzlePage />}></Route>
+        </Routes>
+      </BrowserRouter>
+    </Provider>
   </StrictMode>
 );

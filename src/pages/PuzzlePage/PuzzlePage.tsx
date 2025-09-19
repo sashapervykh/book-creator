@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { createWordSearch } from "../../utilities/createHardWordSearch";
 import style from "./style.module.css";
+import { useAppDispatch, useAppSelector } from "../../hooks/reduxHooks";
+import { puzzleSlice } from "../../store/reducers/PuzzleSlice";
 
 interface Field {
   cols: number;
@@ -21,26 +23,11 @@ interface PuzzlesType {
 }
 
 export function PuzzlePage() {
+  const { puzzles } = useAppSelector((state) => state.puzzleReducer);
+  const { setPuzzles, changeOnePuzzle } = puzzleSlice.actions;
+  const dispatch = useAppDispatch();
   const [words, setWords] = useState<string[]>([]);
   const [field, setField] = useState<Field>({ cols: 6, rows: 9 });
-  const [puzzles, setPuzzles] = useState<PuzzlesType[]>([]);
-
-  function createPuzzles() {
-    const puzzlesInfo = words.map((elem) =>
-      createWordSearch(field.rows, field.cols, elem)
-    );
-    setPuzzles(puzzlesInfo);
-  }
-
-  function updateThePuzzle(index: number) {
-    console.log(words[index]);
-    const newPuzzle = createWordSearch(field.rows, field.cols, words[index]);
-
-    const newPuzzleArray = puzzles;
-    newPuzzleArray[index] = newPuzzle;
-
-    setPuzzles(() => newPuzzleArray);
-  }
 
   return (
     <div>
@@ -72,7 +59,9 @@ export function PuzzlePage() {
             }}
           />
         </label>
-        <button onClick={createPuzzles}>Create puzzles</button>
+        <button onClick={() => dispatch(setPuzzles({ words, ...field }))}>
+          Create puzzles
+        </button>
       </div>
 
       {puzzles && (
@@ -96,7 +85,13 @@ export function PuzzlePage() {
               </table>
               <button
                 onClick={() => {
-                  updateThePuzzle(index);
+                  dispatch(
+                    changeOnePuzzle({
+                      word: puzzle.word,
+                      index: index,
+                      ...field,
+                    })
+                  );
                 }}
               >
                 update
