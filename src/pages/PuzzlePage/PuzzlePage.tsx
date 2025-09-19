@@ -1,9 +1,9 @@
 import { useState } from "react";
-import { createWordSearch } from "../../utilities/createHardWordSearch";
-import style from "./style.module.css";
 import { useAppDispatch, useAppSelector } from "../../hooks/reduxHooks";
 import { puzzleSlice } from "../../store/reducers/PuzzleSlice";
 import { Puzzle } from "../../components/Puzzle/Puzzle";
+import { PDFDownloadLink } from "@react-pdf/renderer";
+import { MyBook } from "../../components/MyBook/MyBook";
 
 interface Field {
   cols: number;
@@ -25,7 +25,7 @@ interface PuzzlesType {
 
 export function PuzzlePage() {
   const { puzzles } = useAppSelector((state) => state.puzzleReducer);
-  const { setPuzzles, changeOnePuzzle } = puzzleSlice.actions;
+  const { setPuzzles } = puzzleSlice.actions;
   const dispatch = useAppDispatch();
   const [words, setWords] = useState<string[]>([]);
   const [field, setField] = useState<Field>({ cols: 6, rows: 9 });
@@ -63,6 +63,13 @@ export function PuzzlePage() {
         <button onClick={() => dispatch(setPuzzles({ words, ...field }))}>
           Create puzzles
         </button>
+        <PDFDownloadLink
+          key={JSON.stringify(puzzles)}
+          document={<MyBook puzzles={puzzles} />}
+          fileName="book.pdf"
+        >
+          {({ loading }) => (loading ? "Loading document..." : "Download now!")}
+        </PDFDownloadLink>
       </div>
 
       {puzzles && (
