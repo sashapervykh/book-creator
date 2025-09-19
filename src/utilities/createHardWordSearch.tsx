@@ -98,7 +98,17 @@ export function createWordSearch(
 }
 
 // Count how many times the word appears in the grid
-function checkWordExists(grid, word, directions) {
+export function checkWordExists(grid, word) {
+  const directions = [
+    { r: 0, c: -1, direction: "Left" }, // Left
+    { r: -1, c: -1, direction: "Up-left (diagonal)" }, // Up-left
+    { r: -1, c: 0, direction: "Up" }, // Up
+    { r: -1, c: 1, direction: "Up-right (diagonal)" }, // Up-right
+    { r: 0, c: 1, direction: "Right" }, // Right
+    { r: 1, c: 1, direction: "Down-right (diagonal)" }, // Down-right
+    { r: 1, c: 0, direction: "Down" }, // Down
+    { r: 1, c: -1, direction: "Down-Left (diagonal)" }, // Down-left
+  ];
   const rows = grid.length;
   const cols = grid[0].length;
   let count = 0;

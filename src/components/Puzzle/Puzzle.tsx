@@ -2,6 +2,7 @@ import { useState } from "react";
 import style from "./style.module.css";
 import { useAppDispatch, useAppSelector } from "../../hooks/reduxHooks";
 import { puzzleSlice } from "../../store/reducers/PuzzleSlice";
+import { checkWordExists } from "../../utilities/createHardWordSearch";
 
 interface Field {
   cols: number;
@@ -35,7 +36,16 @@ export function Puzzle(props: Props) {
   const dispatch = useAppDispatch();
 
   return (
-    <div style={{ display: "flex", overflowX: "scroll" }}>
+    <div
+      style={{
+        display: "flex",
+        overflowX: "scroll",
+        backgroundColor:
+          checkWordExists(puzzles[index].grid, puzzles[index].word) === 1
+            ? "white"
+            : "red",
+      }}
+    >
       <div>
         <p>Direction: {puzzles[index].dir?.direction}</p>
         <p>Row: {puzzles[index].startRow + 1}</p>
