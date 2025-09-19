@@ -29,7 +29,14 @@ function App() {
   return (
     <div>
       <h4>What do you want to do?</h4>
-      <Link to="/processing">Process Your Lists</Link>
+      <ul>
+        <li>
+          <Link to="/processing">Process Your Lists</Link>
+        </li>
+        <li>
+          <Link to="/creating">Create Your Puzzles</Link>
+        </li>
+      </ul>
     </div>
   );
 }
