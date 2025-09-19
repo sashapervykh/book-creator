@@ -3,6 +3,7 @@ import { createWordSearch } from "../../utilities/createHardWordSearch";
 import style from "./style.module.css";
 import { useAppDispatch, useAppSelector } from "../../hooks/reduxHooks";
 import { puzzleSlice } from "../../store/reducers/PuzzleSlice";
+import { Puzzle } from "../../components/Puzzle/Puzzle";
 
 interface Field {
   cols: number;
@@ -67,36 +68,12 @@ export function PuzzlePage() {
       {puzzles && (
         <div style={{ display: "flex", overflowX: "scroll" }}>
           {puzzles.map((puzzle, index) => (
-            <div>
-              <h4>Direction: {puzzle.dir?.direction}</h4>
-              <h4>Row: {puzzle.startRow + 1}</h4>
-              <h4>Col: {puzzle.startCol + 1}</h4>
-              <h4>Word: {puzzle.word}</h4>
-              <table style={{ marginRight: "20px" }}>
-                {puzzle.grid.map((line) => (
-                  <tr>
-                    {line.map((cell) => (
-                      <td className={cell.isWord ? style.word : ""}>
-                        {cell.letter}
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-              </table>
-              <button
-                onClick={() => {
-                  dispatch(
-                    changeOnePuzzle({
-                      word: puzzle.word,
-                      index: index,
-                      ...field,
-                    })
-                  );
-                }}
-              >
-                update
-              </button>
-            </div>
+            <Puzzle
+              index={index}
+              word={puzzle.word}
+              rows={field.rows}
+              cols={field.cols}
+            />
           ))}
         </div>
       )}
