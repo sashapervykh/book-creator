@@ -1,4 +1,5 @@
 import { Page, Text, View, Document, StyleSheet } from "@react-pdf/renderer";
+import type { PuzzlesType } from "../../pages/PuzzlePage/PuzzlePage";
 
 // Create styles
 const styles = StyleSheet.create({
@@ -13,14 +14,13 @@ const styles = StyleSheet.create({
 });
 
 // Create Document Component
-export const MyBook = ({ puzzles }) => (
+export const MyBook = ({ puzzles }: { puzzles: PuzzlesType[] }) => (
   <Document>
-    {puzzles.map((elem, index) => (
+    {puzzles.map((puzzle, index) => (
       <Page size={{ width: 612, height: 792 }} style={{ padding: "60px" }}>
         <View
           style={{
             display: "flex",
-            backgroundColor: "#ada7a7ff",
             height: "100%",
           }}
         >
@@ -39,27 +39,22 @@ export const MyBook = ({ puzzles }) => (
               flexWrap: "wrap",
               width: "100%",
               gap: "3px",
-              backgroundColor: "orange",
               border: "2px solid black",
-              paddingRight: "4px",
-              paddingLeft: "4px",
+              padding: "4px",
             }}
           >
-            {"ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZ"
-              .split("")
-              .map((elem) => (
-                <Text
-                  style={{
-                    fontSize: "18px",
-                    width: "20px",
-                    height: "20px",
-                    backgroundColor: "blue",
-                    textAlign: "center",
-                  }}
-                >
-                  {elem}
-                </Text>
-              ))}
+            {puzzle.grid.flat().map((elem) => (
+              <Text
+                style={{
+                  fontSize: "18px",
+                  width: "20px",
+                  height: "20px",
+                  textAlign: "center",
+                }}
+              >
+                {elem.letter}
+              </Text>
+            ))}
           </View>
         </View>
       </Page>

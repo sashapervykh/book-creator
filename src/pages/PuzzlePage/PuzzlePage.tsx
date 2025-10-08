@@ -4,6 +4,7 @@ import { puzzleSlice } from "../../store/reducers/PuzzleSlice";
 import { Puzzle } from "../../components/Puzzle/Puzzle";
 import { PDFDownloadLink } from "@react-pdf/renderer";
 import { MyBook } from "../../components/MyBook/MyBook";
+import { DownloadButton } from "../../components/DownloadButton/DownloadButton";
 
 interface Field {
   cols: number;
@@ -15,7 +16,7 @@ interface Cell {
   isWord: boolean;
 }
 
-interface PuzzlesType {
+export interface PuzzlesType {
   dir?: { r: number; c: number; direction: string };
   startRow?: number;
   startCol?: number;
@@ -28,7 +29,7 @@ export function PuzzlePage() {
   const { setPuzzles } = puzzleSlice.actions;
   const dispatch = useAppDispatch();
   const [words, setWords] = useState<string[]>([]);
-  const [field, setField] = useState<Field>({ cols: 6, rows: 9 });
+  const [field, setField] = useState<Field>({ cols: 21, rows: 27 });
 
   return (
     <div>
@@ -63,13 +64,7 @@ export function PuzzlePage() {
         <button onClick={() => dispatch(setPuzzles({ words, ...field }))}>
           Create puzzles
         </button>
-        <PDFDownloadLink
-          key={JSON.stringify(puzzles)}
-          document={<MyBook puzzles={puzzles} />}
-          fileName="book.pdf"
-        >
-          {({ loading }) => (loading ? "Loading document..." : "Download now!")}
-        </PDFDownloadLink>
+        {puzzles.length !== 0 && <DownloadButton />}
       </div>
 
       {puzzles && (
