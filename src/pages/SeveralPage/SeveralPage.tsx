@@ -12,7 +12,12 @@ export function SeveralPage() {
   >([]);
 
   function saveToLS() {
-    const savedWords = localStorage.get("words");
+    let wordsToSave = [];
+    const savedWords = localStorage.getItem("words");
+    if (!savedWords) {
+      localStorage.setItem("words", JSON.stringify(processedWords));
+      return;
+    }
   }
 
   function processWords() {
@@ -56,7 +61,13 @@ export function SeveralPage() {
       >
         Process Grok words
       </button>
-      <button onClick={() => {}}>Save words to LS</button>
+      <button
+        onClick={() => {
+          saveToLS();
+        }}
+      >
+        Save words to LS
+      </button>
       <button>Get words from LS</button>
       <div>
         {processedWords.map((elem, index) => (
