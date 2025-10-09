@@ -1,0 +1,22 @@
+.puzzle-wrapper {
+  display: flex;
+  width: 100%;
+  border: 2px solid white;
+  padding: 1rem;
+  border-radius: 1rem;
+}
+
+.puzzle-name {
+  display: flex;
+  font-size: 2rem;
+  padding-right: 1rem;
+  border-right: 2px dashed white;
+  width: 30%;
+}
+
+.words-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  padding-left: 10px;
+  gap: 10px;
+}

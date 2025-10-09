@@ -36,6 +36,9 @@ function App() {
         <li>
           <Link to="/creating">Create Your Puzzles</Link>
         </li>
+        <li>
+          <Link to="/several">Create Puzzles With Several Words</Link>
+        </li>
       </ul>
     </div>
   );
